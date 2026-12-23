@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Стоп-Кран — белгородская ска-панк группа (основана в 2006 году)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Стоп-Кран — белгородская ска-панк группа</title>
 <meta name="description" content="Стоп-Кран — белгородская ска-панк группа, основанная в 2006 году в Белгороде. Официальный сайт: музыка, история, состав, фото, контакты, скачивание треков.">
 <meta name="keywords" content="Стоп-Кран, Стоп Кран, стоп кран, стоп-кран, стопкран, ска-панк, ска-кор, Белгород, белгородская группа, панк-группа, панк рок, группа из Белгорода, 2006, официальный сайт">
 <meta name="robots" content="index, follow">
@@ -13,13 +13,13 @@
 <meta name="theme-color" content="#0d0d0f">
 <link rel="canonical" href="https://stopkrancrew.ru/">
 <meta property="og:type" content="music.musician">
-<meta property="og:title" content="Стоп-Кран — белгородская ска-панк группа (с 2006 года)">
+<meta property="og:title" content="Стоп-Кран — белгородская ска-панк группа">
 <meta property="og:description" content="Белгородская ска-панк группа, основанная в 2006 году. Официальный сайт.">
 <meta property="og:url" content="https://stopkrancrew.ru/">
 <meta property="og:image" content="https://stopkrancrew.ru/images/logo.png">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Стоп-Кран — белгородская ска-панк группа (с 2006 года)">
+<meta name="twitter:title" content="Стоп-Кран — белгородская ска-панк группа">
 <meta name="twitter:description" content="Белгородская ска-панк группа, основанная в 2006 году.">
 <meta name="twitter:image" content="https://stopkrancrew.ru/images/logo.png">
 <script type="application/ld+json">
@@ -53,10 +53,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0d0f;--bg2:#151518;--card:#1b1b20;--accent:#e63946;--accent2:#ff6b35;--text:#f1f1f1;--muted:#9a9aa5;--border:#2a2a32}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overscroll-behavior-x:none}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 h1,h2,h3,.logo-text{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+button,a,input{touch-action:manipulation}
 
 header{position:sticky;top:0;z-index:100;background:rgba(13,13,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .nav-wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px;height:90px}
@@ -93,7 +94,6 @@ nav a:hover,nav a.active{color:var(--text)}
 nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--accent);transition:width .25s}
 nav a:hover::after,nav a.active::after{width:100%}
 
-/* кнопка ВК в шапке — справа */
 .header-vk{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.2s;text-decoration:none;flex-shrink:0}
 .header-vk:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 .header-vk svg{width:20px;height:20px}
@@ -152,7 +152,7 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 .album-art.playing::after{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
 
-.track-list{list-style:none;display:flex;flex-direction:column;gap:4px;max-height:322px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--accent) #1a1a20}
+.track-list{list-style:none;display:flex;flex-direction:column;gap:4px;max-height:322px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--accent) #1a1a20;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .track-list::-webkit-scrollbar{width:6px}
 .track-list::-webkit-scrollbar-track{background:#1a1a20;border-radius:3px}
 .track-list::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
@@ -216,7 +216,6 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 .history-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .history-toggle svg{width:18px;height:18px;transition:transform .3s}
 .history-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
-
 .history-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
 .history-content.expanded{grid-template-rows:1fr}
 .history-content > .history-inner{overflow:hidden;min-height:0}
@@ -245,7 +244,7 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 
 .data-note{font-size:.8rem;color:var(--muted);margin-top:10px;font-style:italic}
 
-footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-size:.85rem;background:var(--bg2)}
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-size:.85rem;background:var(--bg2);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 footer .logo{justify-content:center;margin-bottom:14px}
 footer .logo-mark-wrap,footer .logo-img,footer .logo-mark{width:48px;height:48px}
 footer .logo-mark svg{width:28px;height:28px}
@@ -254,50 +253,185 @@ footer .footer-vk{color:var(--accent);text-decoration:none;font-weight:600}
 footer .footer-vk:hover{text-decoration:underline}
 
 @media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;gap:34px}
-  .hero-photo{max-width:520px;margin:0 auto}
+  .hero-inner{grid-template-columns:1fr;gap:32px}
+  .hero-photo{max-width:480px;margin:0 auto}
   .releases-list{grid-template-columns:repeat(2,1fr)}
-  .player-card{grid-template-columns:1fr}
-  .album-art{max-width:280px;margin:0 auto}
+  .player-card{grid-template-columns:1fr;gap:20px;padding:22px}
+  .album-art{max-width:240px;width:100%;margin:0 auto}
   .contacts-grid{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr)}
   .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}
 }
 @media(max-width:720px){
-  .nav-wrap{gap:10px;padding:0 16px;height:74px}
+  .nav-wrap{gap:8px;padding:0 14px;height:64px}
+  .logo{gap:10px}
   .logo-text{font-size:1.05rem}
   .logo-text span{display:none}
-  .logo-mark-wrap,.logo-img,.logo-mark{width:48px;height:48px}
-  .logo-mark svg{width:28px;height:28px}
-  .mini-player{flex:1;max-width:none;padding:4px 8px 4px 4px;min-width:0;gap:4px}
-  .mini-play{width:30px;height:30px}
-  .mini-ctrl,.mini-dl{width:26px;height:26px}
+  .logo-mark-wrap,.logo-img,.logo-mark{width:44px;height:44px}
+  .logo-mark svg{width:26px;height:26px}
+  .mini-player{flex:1;max-width:none;margin:0;padding:4px 8px 4px 4px;min-width:0;gap:4px}
+  .mini-play{width:32px;height:32px}
+  .mini-play svg{width:14px;height:14px}
+  .mini-ctrl,.mini-dl{width:28px;height:28px}
   .mini-ctrl svg,.mini-dl svg{width:14px;height:14px}
-  .mini-name{font-size:.72rem}
+  .mini-name{font-size:.76rem}
   .mini-time{font-size:.62rem}
-  nav ul{position:fixed;top:74px;left:0;right:0;background:var(--bg2);flex-direction:column;gap:0;padding:12px 24px 20px;border-bottom:1px solid var(--border);transform:translateY(-120%);transition:transform .3s;z-index:99;align-items:stretch}
+  .header-vk{width:38px;height:38px}
+  .header-vk svg{width:18px;height:18px}
+  .burger{padding:6px}
+  .burger span{width:22px;margin:4px 0}
+  nav ul{position:fixed;top:64px;left:0;right:0;background:var(--bg2);flex-direction:column;gap:0;padding:8px 16px 16px;border-bottom:1px solid var(--border);transform:translateY(-140%);transition:transform .3s;z-index:99;align-items:stretch}
   nav ul.open{transform:translateY(0)}
   nav li{border-bottom:1px solid var(--border)}
-  nav a{display:block;padding:14px 0;font-size:1rem}
+  nav a{display:block;padding:14px 4px;font-size:1rem}
   nav a::after{display:none}
-  .burger{display:block}
-  .stats{grid-template-columns:1fr 1fr}
-  .releases-list{grid-template-columns:1fr}
-  section{padding:60px 20px;scroll-margin-top:90px}
-  .hero{padding:40px 20px 60px}
-  .player-controls{flex-wrap:wrap}
-  .volume{width:100%;justify-content:flex-end}
-  .track-list{max-height:294px}
-  .track-btn{width:26px;height:26px}
-  .track-btn svg{width:12px;height:12px}
-  .track-dur{display:none}
+  section{padding:50px 16px;scroll-margin-top:80px}
+  .section-title{font-size:1.6rem}
+  .section-sub{margin-bottom:26px;margin-top:14px;font-size:.94rem}
+  .hero{padding:36px 16px 56px}
+  .hero h1{font-size:2.4rem}
+  .hero p{font-size:1rem;margin-bottom:28px}
+  .hero-actions{gap:10px}
+  .btn{padding:11px 22px;font-size:.9rem}
+  .stats{gap:8px;margin-top:24px;max-width:none}
+  .stat{padding:8px 12px}
+  .stat-big b{font-size:1.7rem}
+  .stat b{font-size:1.2rem}
+  .stat span{font-size:.7rem}
+  .releases-list{grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+  .release-card{padding:14px 16px}
+  .release-card b{font-size:.95rem}
+  .release-card span{font-size:.75rem}
+  .player-card{padding:16px;gap:16px}
+  .album-art{max-width:200px}
+  .track-list{max-height:328px;padding-right:4px;gap:3px}
+  .track{padding:6px 8px;gap:8px}
+  .track-num{width:20px;font-size:.78rem}
+  .track-name{font-size:.86rem}
+  .track-meta{font-size:.68rem}
+  .track-dur{font-size:.74rem}
+  .track-btn{width:32px;height:32px}
+  .track-btn svg{width:15px;height:15px}
+  .track-actions{gap:5px}
+  .player-controls{margin-top:14px;padding:12px 14px;gap:10px;flex-wrap:wrap}
+  .play-btn{width:44px;height:44px}
+  .play-btn svg{width:18px;height:18px}
+  .download-btn{width:40px;height:40px}
+  .download-btn svg{width:16px;height:16px}
+  .progress-wrap{flex:1;min-width:110px}
+  .time-row{font-size:.7rem}
+  .volume{width:100%;justify-content:flex-end;order:10}
+  .volume input{width:110px}
+  .gallery{gap:10px}
+  .timeline{padding-left:24px}
+  .timeline::before{left:6px}
+  .timeline-item{padding-bottom:28px}
+  .timeline-item::before{left:-24px;width:14px;height:14px}
+  .timeline-year{font-size:1.05rem}
+  .timeline-item h3{font-size:.98rem}
+  .timeline-item p{font-size:.9rem}
+  .history-quote{padding:16px 18px;font-size:.92rem;margin-bottom:22px}
+  .contact-card{padding:20px}
+  .contact-list{gap:14px}
+  .band-list li{font-size:.88rem;padding:8px 0}
+  footer{padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  footer .logo-mark-wrap,footer .logo-img,footer .logo-mark{width:40px;height:40px}
+  footer .logo-mark svg{width:24px;height:24px}
+  footer .logo-text{font-size:1.1rem}
+  footer p{font-size:.8rem}
 }
 @media(max-width:480px){
-  .mini-name{font-size:.65rem}
-  .mini-time{font-size:.58rem}
-  .stats{grid-template-columns:1fr}
-  .stat-big{grid-row:auto}
+  .nav-wrap{gap:6px;padding:0 10px;height:58px}
+  .logo-mark-wrap,.logo-img,.logo-mark{width:40px;height:40px}
+  .logo-mark svg{width:22px;height:22px}
+  .logo-text{font-size:.9rem}
+  .mini-player{padding:3px 6px 3px 3px;gap:2px}
+  .mini-play{width:28px;height:28px}
+  .mini-play svg{width:12px;height:12px}
   .mini-ctrl,.mini-dl{display:none}
+  .mini-name{font-size:.72rem}
+  .mini-time{font-size:.56rem}
+  .header-vk{width:34px;height:34px}
+  .header-vk svg{width:16px;height:16px}
+  .burger{padding:4px}
+  .burger span{width:20px;margin:3px 0}
+  nav ul{top:58px}
+  section{padding:40px 12px;scroll-margin-top:72px}
+  .section-title{font-size:1.35rem}
+  .section-sub{font-size:.88rem;margin-bottom:20px;margin-top:12px}
+  .hero{padding:28px 12px 44px}
+  .hero-tag{font-size:.68rem;padding:5px 12px;margin-bottom:14px}
+  .hero h1{font-size:2rem;margin-bottom:14px}
+  .hero p{font-size:.94rem;margin-bottom:22px}
+  .hero-actions{flex-direction:column;gap:8px;align-items:stretch}
+  .btn{padding:12px 20px;justify-content:center;font-size:.9rem}
+  .stats{grid-template-columns:1fr 1fr;gap:6px}
+  .stat{padding:8px 10px}
+  .stat-big b{font-size:1.5rem}
+  .stat b{font-size:1.05rem}
+  .stat span{font-size:.65rem}
+  .releases-list{margin-bottom:20px}
+  .release-card{padding:12px 14px}
+  .release-card b{font-size:.9rem}
+  .player-card{padding:12px;gap:12px;border-radius:14px}
+  .album-art{max-width:170px;border-radius:10px}
+  .track-list{max-height:308px;padding-right:2px;gap:2px}
+  .track{padding:6px 8px;gap:6px;border-radius:8px}
+  .track-num{display:none}
+  .track-name{font-size:.84rem}
+  .track-meta{font-size:.64rem}
+  .track-dur{display:none}
+  .track-btn{width:32px;height:32px}
+  .track-btn svg{width:14px;height:14px}
+  .track-actions{gap:5px}
+  .player-controls{padding:10px 12px;gap:8px;border-radius:10px}
+  .play-btn{width:42px;height:42px}
+  .play-btn svg{width:16px;height:16px}
+  .download-btn{width:38px;height:38px}
+  .download-btn svg{width:15px;height:15px}
+  .progress-wrap{min-width:80px}
+  .time-row{font-size:.64rem}
+  .volume input{width:90px}
+  .gallery{grid-template-columns:1fr;gap:8px}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:auto;grid-row:auto;aspect-ratio:16/10}
+  .gallery-item::after{font-size:.78rem;left:10px;bottom:8px}
+  .timeline{padding-left:20px}
+  .timeline::before{left:4px}
+  .timeline-item{padding-bottom:22px}
+  .timeline-item::before{left:-20px;width:12px;height:12px;border-width:2px}
+  .timeline-year{font-size:.98rem}
+  .timeline-item h3{font-size:.92rem}
+  .timeline-item p{font-size:.86rem}
+  .history-quote{padding:14px 16px;font-size:.88rem;margin-bottom:18px;border-radius:0 10px 10px 0}
+  .history-toggle{padding:9px 14px;font-size:.82rem}
+  .contact-card{padding:16px;border-radius:14px}
+  .contact-list b{font-size:.74rem}
+  .contact-list a{font-size:.94rem}
+  .contact-name{font-size:.78rem}
+  .contact-icon{width:36px;height:36px}
+  .contact-icon svg{width:18px;height:18px}
+  .band-list li{font-size:.84rem;padding:7px 0}
+  footer{padding:20px 12px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  footer .logo-text{font-size:1rem}
+  footer p{font-size:.75rem}
+  footer .footer-vk{white-space:nowrap}
+}
+@media(max-width:380px){
+  .nav-wrap{height:54px;gap:4px}
+  .logo-mark-wrap,.logo-img,.logo-mark{width:36px;height:36px}
+  .logo-mark svg{width:20px;height:20px}
+  .logo-text{font-size:.82rem}
+  .mini-play{width:26px;height:26px}
+  .mini-name{font-size:.68rem}
+  .header-vk{width:30px;height:30px}
+  .header-vk svg{width:14px;height:14px}
+  nav ul{top:54px}
+  .album-art{max-width:140px}
+  .track-list{max-height:300px}
+  .track-btn{width:30px;height:30px}
+  .track-btn svg{width:13px;height:13px}
+  .play-btn{width:40px;height:40px}
+  .download-btn{width:34px;height:34px}
 }
 </style>
 </head>
@@ -336,11 +470,7 @@ footer .footer-vk:hover{text-decoration:underline}
         <div class="mini-bar"><div class="mini-fill" id="miniProgress"></div></div>
       </div>
       <a class="mini-dl" id="miniDownloadBtn" href="audio/utki.mp3" download="Утки.mp3" aria-label="Скачать трек" title="Скачать трек">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
     </div>
 
@@ -891,16 +1021,23 @@ function fmt(sec){
 async function downloadTrack(url, filename) {
   if (!url) { alert('Файл трека не найден'); return; }
 
-  /* 1. File System Access API — диалог «Сохранить как» */
-  if (typeof window.showSaveFilePicker === 'function') {
+  let blob = null;
+  try {
+    const resp = await fetch(url);
+    if (resp.ok) {
+      const b = await resp.blob();
+      if (b.size > 0) blob = b;
+    }
+  } catch (e) {
+    console.warn('fetch не удался, будем скачивать прямой ссылкой:', e);
+  }
+
+  if (blob && typeof window.showSaveFilePicker === 'function') {
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: filename,
         types: [{ description: 'Аудио MP3', accept: { 'audio/mpeg': ['.mp3'] } }]
       });
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const blob = await resp.blob();
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
@@ -911,11 +1048,7 @@ async function downloadTrack(url, filename) {
     }
   }
 
-  /* 2. fetch + blob — работает на http(s) */
-  try {
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const blob = await resp.blob();
+  if (blob) {
     const objUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = objUrl;
@@ -925,11 +1058,8 @@ async function downloadTrack(url, filename) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
     return;
-  } catch (err) {
-    console.warn('fetch не сработал:', err);
   }
 
-  /* 3. Fallback — прямая ссылка */
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
@@ -938,19 +1068,16 @@ async function downloadTrack(url, filename) {
   a.remove();
 }
 
-/* перехват клика по кнопке скачивания в общем контроле */
 downloadBtn.addEventListener('click', (e) => {
   e.preventDefault();
   downloadTrack(downloadBtn.getAttribute('href'), downloadBtn.getAttribute('download') || 'track.mp3');
 });
 
-/* перехват клика по кнопке скачивания в мини-плеере */
 miniDownloadBtn.addEventListener('click', (e) => {
   e.preventDefault();
   downloadTrack(miniDownloadBtn.getAttribute('href'), miniDownloadBtn.getAttribute('download') || 'track.mp3');
 });
 
-/* перехват клика по каждой кнопке скачивания в списке треков */
 document.querySelectorAll('.download-track').forEach(link => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
