@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pakc64.github.io/Stop-kran/sitemap.xml
