@@ -174,7 +174,10 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 .track-btn svg{width:13px;height:13px}
 .track-btn.play-track:hover{background:rgba(230,57,70,.12)}
 
-.player-controls{margin-top:18px;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:16px}
+.player-controls{margin-top:18px;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.player-ctrl{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:transparent;color:var(--muted);display:grid;place-items:center;transition:.2s;flex-shrink:0}
+.player-ctrl:hover{color:var(--accent)}
+.player-ctrl svg{width:18px;height:18px}
 .play-btn{width:48px;height:48px;border-radius:50%;flex-shrink:0;border:none;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;transition:.2s}
 .play-btn:hover{transform:scale(1.06)}
 .play-btn svg{width:20px;height:20px}
@@ -191,7 +194,7 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--border);cursor:pointer;transition:.3s;background:linear-gradient(135deg,#1a1a20,#24242c)}
-.gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gallery-item::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(230,57,70,.35),transparent 55%),radial-gradient(circle at 75% 70%,rgba(255,107,53,.22),transparent 55%)}
 .gallery-item::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:.08em;color:#fff;text-transform:uppercase;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .gallery-item:hover{transform:scale(1.02);border-color:var(--accent)}
@@ -260,7 +263,7 @@ footer .footer-vk:hover{text-decoration:underline}
   .album-art{max-width:240px;width:100%;margin:0 auto}
   .contacts-grid{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr)}
-  .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}
 }
 @media(max-width:720px){
   .nav-wrap{gap:8px;padding:0 14px;height:64px}
@@ -314,11 +317,13 @@ footer .footer-vk:hover{text-decoration:underline}
   .track-btn svg{width:15px;height:15px}
   .track-actions{gap:5px}
   .player-controls{margin-top:14px;padding:12px 14px;gap:10px;flex-wrap:wrap}
+  .player-ctrl{width:36px;height:36px}
+  .player-ctrl svg{width:16px;height:16px}
   .play-btn{width:44px;height:44px}
   .play-btn svg{width:18px;height:18px}
   .download-btn{width:40px;height:40px}
   .download-btn svg{width:16px;height:16px}
-  .progress-wrap{flex:1;min-width:110px}
+  .progress-wrap{flex:1;min-width:100px}
   .time-row{font-size:.7rem}
   .volume{width:100%;justify-content:flex-end;order:10}
   .volume input{width:110px}
@@ -384,16 +389,18 @@ footer .footer-vk:hover{text-decoration:underline}
   .track-btn{width:32px;height:32px}
   .track-btn svg{width:14px;height:14px}
   .track-actions{gap:5px}
-  .player-controls{padding:10px 12px;gap:8px;border-radius:10px}
-  .play-btn{width:42px;height:42px}
+  .player-controls{padding:10px 12px;gap:6px;border-radius:10px}
+  .player-ctrl{width:30px;height:30px}
+  .player-ctrl svg{width:14px;height:14px}
+  .play-btn{width:40px;height:40px}
   .play-btn svg{width:16px;height:16px}
-  .download-btn{width:38px;height:38px}
+  .download-btn{width:36px;height:36px}
   .download-btn svg{width:15px;height:15px}
-  .progress-wrap{min-width:80px}
+  .progress-wrap{min-width:60px}
   .time-row{font-size:.64rem}
   .volume input{width:90px}
   .gallery{grid-template-columns:1fr;gap:8px}
-  .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:auto;grid-row:auto;aspect-ratio:16/10}
+  .gallery-item:nth-child(1){grid-column:auto;grid-row:auto;aspect-ratio:16/10}
   .gallery-item::after{font-size:.78rem;left:10px;bottom:8px}
   .timeline{padding-left:20px}
   .timeline::before{left:4px}
@@ -430,8 +437,10 @@ footer .footer-vk:hover{text-decoration:underline}
   .track-list{max-height:300px}
   .track-btn{width:30px;height:30px}
   .track-btn svg{width:13px;height:13px}
-  .play-btn{width:40px;height:40px}
-  .download-btn{width:34px;height:34px}
+  .player-ctrl{width:28px;height:28px}
+  .player-ctrl svg{width:12px;height:12px}
+  .play-btn{width:38px;height:38px}
+  .download-btn{width:32px;height:32px}
 }
 </style>
 </head>
@@ -803,8 +812,14 @@ footer .footer-vk:hover{text-decoration:underline}
       </ul>
 
       <div class="player-controls">
+        <button class="player-ctrl" id="prevBtn" aria-label="Предыдущий трек" title="Предыдущий трек">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
         <button class="play-btn" id="playBtn" aria-label="Воспроизвести">
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="player-ctrl" id="nextBtn" aria-label="Следующий трек" title="Следующий трек">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
         </button>
         <div class="progress-wrap">
           <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
@@ -831,7 +846,6 @@ footer .footer-vk:hover{text-decoration:underline}
     <div class="gallery-item" data-label="Фестиваль"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
     <div class="gallery-item" data-label="Закулисье"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
     <div class="gallery-item" data-label="Студия"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
-    <div class="gallery-item" data-label="Live · «Мануфактура»"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="8" r="1" fill="#fff"/></svg></div>
   </div>
 </section>
 
@@ -986,6 +1000,8 @@ if (historyToggle && historyContent) {
 const trackEls    = document.querySelectorAll('.track');
 const playBtn     = document.getElementById('playBtn');
 const playIcon    = document.getElementById('playIcon');
+const prevBtn     = document.getElementById('prevBtn');
+const nextBtn     = document.getElementById('nextBtn');
 const progressBar = document.getElementById('progressBar');
 const progressFill= document.getElementById('progressFill');
 const curTimeEl   = document.getElementById('curTime');
@@ -1182,6 +1198,7 @@ miniPlayBtn.addEventListener('click', () => {
   else play();
 });
 
+/* prev/next в мини-плеере (с закольцовыванием) */
 miniPrevBtn.addEventListener('click', () => {
   const idx = current === 0 ? trackEls.length - 1 : current - 1;
   loadTrack(idx);
@@ -1189,6 +1206,19 @@ miniPrevBtn.addEventListener('click', () => {
 });
 
 miniNextBtn.addEventListener('click', () => {
+  const idx = current === trackEls.length - 1 ? 0 : current + 1;
+  loadTrack(idx);
+  play();
+});
+
+/* prev/next в основном плеере (с закольцовыванием) */
+prevBtn.addEventListener('click', () => {
+  const idx = current === 0 ? trackEls.length - 1 : current - 1;
+  loadTrack(idx);
+  play();
+});
+
+nextBtn.addEventListener('click', () => {
   const idx = current === trackEls.length - 1 ? 0 : current + 1;
   loadTrack(idx);
   play();
