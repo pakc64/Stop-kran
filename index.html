@@ -131,16 +131,15 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 
 .hero-photo{position:relative}
 .hero-photo-frame{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#1e1a20,#2a1a1e 45%,#1a1a20);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.hero-photo-frame::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 28% 30%,rgba(230,57,70,.38),transparent 55%),radial-gradient(circle at 76% 72%,rgba(255,107,53,.24),transparent 55%)}
 .hero-photo-frame img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
-.hero-photo-frame .photo-placeholder{position:absolute;inset:0;z-index:1;display:grid;place-items:center;gap:10px;align-content:center;text-align:center;padding:20px}
+.hero-photo-frame .photo-placeholder{position:absolute;inset:0;z-index:3;display:grid;place-items:center;gap:10px;align-content:center;text-align:center;padding:20px}
 .hero-photo-frame .photo-placeholder svg{width:64px;height:64px;opacity:.4}
 .hero-photo-frame .photo-placeholder span{font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:.12em;color:rgba(255,255,255,.65);text-transform:uppercase}
 .hero-photo-caption{margin-top:14px;font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hero-photo-caption a{color:var(--accent);text-decoration:none}
 .hero-photo-caption a:hover{text-decoration:underline}
 
-.releases-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.releases-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
 .release-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
 .release-card b{display:block;font-family:'Oswald',sans-serif;font-size:1.05rem;letter-spacing:.04em;margin-bottom:4px}
 .release-card span{font-size:.8rem;color:var(--muted)}
@@ -173,6 +172,7 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 .track-btn:hover{border-color:var(--accent);color:var(--accent)}
 .track-btn svg{width:13px;height:13px}
 .track-btn.play-track:hover{background:rgba(230,57,70,.12)}
+.track-btn.play-track.is-playing{background:rgba(230,57,70,.22);border-color:var(--accent);color:var(--accent)}
 
 .player-controls{margin-top:18px;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px}
 .player-ctrl{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:transparent;color:var(--muted);display:grid;place-items:center;transition:.2s;flex-shrink:0}
@@ -192,14 +192,21 @@ section{max-width:1200px;margin:0 auto;padding:80px 24px;scroll-margin-top:100px
 .download-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 .download-btn svg{width:18px;height:18px}
 
+/* ГАЛЕРЕЯ */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--border);cursor:pointer;transition:.3s;background:linear-gradient(135deg,#1a1a20,#24242c)}
+.gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--border);cursor:zoom-in;transition:border-color .3s;background:linear-gradient(135deg,#1a1a20,#24242c)}
 .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.gallery-item::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(230,57,70,.35),transparent 55%),radial-gradient(circle at 75% 70%,rgba(255,107,53,.22),transparent 55%)}
-.gallery-item::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:.08em;color:#fff;text-transform:uppercase;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.gallery-item:hover{transform:scale(1.02);border-color:var(--accent)}
-.gallery-item svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;opacity:.25}
-.gallery-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.gallery-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;transition:transform .35s ease;cursor:zoom-in}
+.gallery-item:hover{border-color:var(--accent)}
+.gallery-item:hover img{transform:scale(1.08)}
+
+/* ЛАЙТБОКС */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;opacity:0;transition:opacity .2s ease}
+.lightbox.open{display:flex;opacity:1}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;cursor:default;box-shadow:0 24px 80px rgba(0,0,0,.75);animation:lbZoom .25s ease}
+@keyframes lbZoom{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.lightbox-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s;font-family:inherit;z-index:1}
+.lightbox-close:hover{background:var(--accent)}
 
 .timeline{position:relative;padding-left:32px}
 .timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
@@ -301,7 +308,7 @@ footer .footer-vk:hover{text-decoration:underline}
   .stat-big b{font-size:1.7rem}
   .stat b{font-size:1.2rem}
   .stat span{font-size:.7rem}
-  .releases-list{grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+  .releases-list{grid-template-columns:1fr;gap:10px;margin-top:20px}
   .release-card{padding:14px 16px}
   .release-card b{font-size:.95rem}
   .release-card span{font-size:.75rem}
@@ -328,6 +335,7 @@ footer .footer-vk:hover{text-decoration:underline}
   .volume{width:100%;justify-content:flex-end;order:10}
   .volume input{width:110px}
   .gallery{gap:10px}
+  .lightbox-close{top:12px;right:12px;width:38px;height:38px;font-size:20px}
   .timeline{padding-left:24px}
   .timeline::before{left:6px}
   .timeline-item{padding-bottom:28px}
@@ -375,7 +383,7 @@ footer .footer-vk:hover{text-decoration:underline}
   .stat-big b{font-size:1.5rem}
   .stat b{font-size:1.05rem}
   .stat span{font-size:.65rem}
-  .releases-list{margin-bottom:20px}
+  .releases-list{margin-top:16px}
   .release-card{padding:12px 14px}
   .release-card b{font-size:.9rem}
   .player-card{padding:12px;gap:12px;border-radius:14px}
@@ -401,7 +409,8 @@ footer .footer-vk:hover{text-decoration:underline}
   .volume input{width:90px}
   .gallery{grid-template-columns:1fr;gap:8px}
   .gallery-item:nth-child(1){grid-column:auto;grid-row:auto;aspect-ratio:16/10}
-  .gallery-item::after{font-size:.78rem;left:10px;bottom:8px}
+  .lightbox{padding:12px}
+  .lightbox-close{width:36px;height:36px;font-size:18px;top:10px;right:10px}
   .timeline{padding-left:20px}
   .timeline::before{left:4px}
   .timeline-item{padding-bottom:22px}
@@ -511,7 +520,7 @@ footer .footer-vk:hover{text-decoration:underline}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           Слушать треки
         </a>
-        <a href="#contacts" class="btn btn-ghost">Заказать концерт</a>
+        <a href="https://vk.ru/app6819359_-15450760#/group_app/schedule/upcoming" target="_blank" rel="noopener" class="btn btn-ghost">Концерты</a>
       </div>
       <div class="stats">
         <div class="stat stat-big"><b>30+</b><span>треков</span></div>
@@ -542,16 +551,7 @@ footer .footer-vk:hover{text-decoration:underline}
 
 <section id="music">
   <h2 class="section-title">Музыка</h2>
-  <p class="section-sub">Более 30 треков группы — от ранних записей до новых альбомов 2026 года. Ниже — основные альбомы и треки для прослушивания.</p>
-
-  <div class="releases-list">
-    <div class="release-card"><b>Borodach Men</b><span>26 января 2021</span></div>
-    <div class="release-card"><b>Такие дела…</b><span>20 декабря 2021</span></div>
-    <div class="release-card"><b>Люк, ты мой отец!</b><span>30 сентября 2022</span></div>
-    <div class="release-card"><b>Два ковра</b><span>18 ноября 2025</span></div>
-    <div class="release-card"><b>Предохраняйся</b><span>22 февраля 2026</span></div>
-    <div class="release-card"><b>Принц Пенсии</b><span>6 марта 2026</span></div>
-  </div>
+  <p class="section-sub">Более 30 треков группы — от ранних записей до новых альбомов 2026 года. Ниже — плеер и основные релизы.</p>
 
   <div class="player-card">
     <div class="album-art" id="albumArt"></div>
@@ -773,42 +773,6 @@ footer .footer-vk:hover{text-decoration:underline}
             <a class="track-btn download-track" href="audio/diskoteka.mp3" download="Дискотека.mp3" aria-label="Скачать Дискотека" title="Скачать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
           </div>
         </li>
-        <li class="track" data-index="24" data-src="audio/dengi-2.mp3" data-cover="images/covers/dengi.jpg">
-          <span class="track-num">25</span>
-          <div class="track-info"><div class="track-name">Деньги</div><div class="track-meta">Стоп-Кран</div></div>
-          <span class="track-dur">—</span>
-          <div class="track-actions">
-            <button class="track-btn play-track" type="button" aria-label="Воспроизвести Деньги" title="Воспроизвести"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-            <a class="track-btn download-track" href="audio/dengi-2.mp3" download="Деньги.mp3" aria-label="Скачать Деньги" title="Скачать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-          </div>
-        </li>
-        <li class="track" data-index="25" data-src="audio/vyhodnoy.mp3" data-cover="images/covers/vyhodnoy.jpg">
-          <span class="track-num">26</span>
-          <div class="track-info"><div class="track-name">Выходной</div><div class="track-meta">Стоп-Кран</div></div>
-          <span class="track-dur">—</span>
-          <div class="track-actions">
-            <button class="track-btn play-track" type="button" aria-label="Воспроизвести Выходной" title="Воспроизвести"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-            <a class="track-btn download-track" href="audio/vyhodnoy.mp3" download="Выходной.mp3" aria-label="Скачать Выходной" title="Скачать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-          </div>
-        </li>
-        <li class="track" data-index="26" data-src="audio/ya-hochu.mp3" data-cover="images/covers/ya-hochu.jpg">
-          <span class="track-num">27</span>
-          <div class="track-info"><div class="track-name">Я хочу</div><div class="track-meta">Стоп-Кран</div></div>
-          <span class="track-dur">—</span>
-          <div class="track-actions">
-            <button class="track-btn play-track" type="button" aria-label="Воспроизвести Я хочу" title="Воспроизвести"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-            <a class="track-btn download-track" href="audio/ya-hochu.mp3" download="Я хочу.mp3" aria-label="Скачать Я хочу" title="Скачать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-          </div>
-        </li>
-        <li class="track" data-index="27" data-src="audio/borodach-men.mp3" data-cover="images/covers/borodach-men.jpg">
-          <span class="track-num">28</span>
-          <div class="track-info"><div class="track-name">Borodach Men</div><div class="track-meta">Стоп-Кран</div></div>
-          <span class="track-dur">—</span>
-          <div class="track-actions">
-            <button class="track-btn play-track" type="button" aria-label="Воспроизвести Borodach Men" title="Воспроизвести"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-            <a class="track-btn download-track" href="audio/borodach-men.mp3" download="Borodach Men.mp3" aria-label="Скачать Borodach Men" title="Скачать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-          </div>
-        </li>
       </ul>
 
       <div class="player-controls">
@@ -835,17 +799,26 @@ footer .footer-vk:hover{text-decoration:underline}
       </div>
     </div>
   </div>
+
+  <div class="releases-list">
+    <div class="release-card"><b>Borodach Men</b><span>26 января 2021</span></div>
+    <div class="release-card"><b>Такие дела…</b><span>20 декабря 2021</span></div>
+    <div class="release-card"><b>Люк, ты мой отец!</b><span>30 сентября 2022</span></div>
+    <div class="release-card"><b>Два ковра</b><span>18 ноября 2025</span></div>
+    <div class="release-card"><b>Предохраняйся</b><span>22 февраля 2026</span></div>
+    <div class="release-card"><b>Принц Пенсии</b><span>6 марта 2026</span></div>
+  </div>
 </section>
 
 <section id="gallery">
   <h2 class="section-title">Фото</h2>
   <p class="section-sub">Концерты, репетиции и закулисье. Реальные снимки — в фотоальбомах официальной группы <a href="https://vk.ru/albums-15450760" target="_blank" rel="noopener">ВКонтакте</a>.</p>
   <div class="gallery">
-    <div class="gallery-item" data-label="Live · Белгород"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="8" r="1" fill="#fff"/></svg></div>
-    <div class="gallery-item" data-label="Репетиция"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
-    <div class="gallery-item" data-label="Фестиваль"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
-    <div class="gallery-item" data-label="Закулисье"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
-    <div class="gallery-item" data-label="Студия"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+    <div class="gallery-item"><img src="images/image_1.jpg" alt="Фото группы Стоп-Кран" onerror="this.style.display='none'"></div>
+    <div class="gallery-item"><img src="images/image_2.jpg" alt="Фото группы Стоп-Кран" onerror="this.style.display='none'"></div>
+    <div class="gallery-item"><img src="images/image_3.jpg" alt="Фото группы Стоп-Кран" onerror="this.style.display='none'"></div>
+    <div class="gallery-item"><img src="images/image_4.jpg" alt="Фото группы Стоп-Кран" onerror="this.style.display='none'"></div>
+    <div class="gallery-item"><img src="images/image_5.jpg" alt="Фото группы Стоп-Кран" onerror="this.style.display='none'"></div>
   </div>
 </section>
 
@@ -961,6 +934,12 @@ footer .footer-vk:hover{text-decoration:underline}
   <p>© 2006 Группа «Стоп-Кран» · <a href="https://vk.ru/stopkrancrew" target="_blank" rel="noopener" class="footer-vk">Страница в ВК</a></p>
 </footer>
 
+<!-- Лайтбокс галереи -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
 <script>
 /* ---------- БУРГЕР-МЕНЮ ---------- */
 const burger = document.getElementById('burger');
@@ -1031,6 +1010,19 @@ function fmt(sec){
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
   return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function updatePlayTrackButtons(){
+  trackEls.forEach(el => {
+    const idx = +el.dataset.index;
+    const btn = el.querySelector('.play-track');
+    if (!btn) return;
+    const active = (idx === current && isPlaying);
+    btn.classList.toggle('is-playing', active);
+    btn.innerHTML = active
+      ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  });
 }
 
 /* ============ СКАЧИВАНИЕ С ВЫБОРОМ ПУТИ ============ */
@@ -1156,6 +1148,8 @@ function loadTrack(idx){
   if (activeEl && activeEl.scrollIntoView) {
     activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
+
+  updatePlayTrackButtons();
 }
 
 function play(){
@@ -1165,6 +1159,7 @@ function play(){
     playIcon.innerHTML = PAUSE_SVG;
     miniPlayIcon.innerHTML = PAUSE_SVG;
     albumArt.classList.add('playing');
+    updatePlayTrackButtons();
   }).catch(err => {
     console.warn('Не удалось воспроизвести:', audio.src, err);
   });
@@ -1176,6 +1171,7 @@ function pause(){
   playIcon.innerHTML = PLAY_SVG;
   miniPlayIcon.innerHTML = PLAY_SVG;
   albumArt.classList.remove('playing');
+  updatePlayTrackButtons();
 }
 
 trackEls.forEach(el => {
@@ -1198,7 +1194,6 @@ miniPlayBtn.addEventListener('click', () => {
   else play();
 });
 
-/* prev/next в мини-плеере (с закольцовыванием) */
 miniPrevBtn.addEventListener('click', () => {
   const idx = current === 0 ? trackEls.length - 1 : current - 1;
   loadTrack(idx);
@@ -1211,7 +1206,6 @@ miniNextBtn.addEventListener('click', () => {
   play();
 });
 
-/* prev/next в основном плеере (с закольцовыванием) */
 prevBtn.addEventListener('click', () => {
   const idx = current === 0 ? trackEls.length - 1 : current - 1;
   loadTrack(idx);
@@ -1283,6 +1277,39 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => observer.observe(s));
+
+/* ---------- ЛАЙТБОКС ГАЛЕРЕИ ---------- */
+const lightbox       = document.getElementById('lightbox');
+const lightboxImg    = document.getElementById('lightboxImg');
+const lightboxClose  = document.getElementById('lightboxClose');
+
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  setTimeout(() => { lightboxImg.src = ''; }, 200);
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+});
 </script>
 </body>
 </html>
